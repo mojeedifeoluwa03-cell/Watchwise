@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#090b12" />
+  <meta name="description" content="WatchWise helps you discover what to watch next." />
+  <title>WatchWise — Find your next favourite</title>
+  <style>
+    :root {
+      --bg: #090b12;
+      --panel: #111522;
+      --panel-2: #171d2d;
+      --text: #f5f6fb;
+      --muted: #a4abc0;
+      --line: rgba(255,255,255,.09);
+      --accent: #a78bfa;
+      --accent-2: #6ee7d2;
+      --radius: 20px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; background: radial-gradient(ellipse at 75% -10%, #252047 0, transparent 38%), var(--bg);
+      color: var(--text); font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .wrap { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    header { border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 20; background: rgba(9,11,18,.86); backdrop-filter: blur(18px); }
+    .nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 850; font-size: 1.18rem; letter-spacing: -.04em; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px; background: linear-gradient(135deg, var(--accent), #6b5ce7); color: #100d20; font-weight: 950; }
+    .nav-links { display: flex; gap: 22px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: white; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .pill, .primary, .secondary { border: 1px solid var(--line); border-radius: 999px; padding: 10px 16px; color: var(--text); background: rgba(255,255,255,.04); font-weight: 650; }
+    .primary { background: linear-gradient(135deg, #b49aff, #8874f5); color: #100d20; border: 0; box-shadow: 0 8px 26px rgba(143,115,245,.2); }
+    .primary:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .secondary:hover, .pill:hover { background: rgba(255,255,255,.09); }
+    .hero { padding: 76px 0 54px; display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+    .eyebrow { color: var(--accent-2); font-size: .76rem; text-transform: uppercase; letter-spacing: .16em; font-weight: 800; }
+    h1 { font-size: clamp(2.6rem, 6vw, 5rem); line-height: .99; letter-spacing: -.065em; margin: 16px 0 18px; max-width: 680px; }
+    h1 span { color: var(--accent); }
+    .hero-copy { max-width: 540px; color: var(--muted); font-size: 1.06rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .hero-art { min-height: 340px; border: 1px solid var(--line); border-radius: 28px; padding: 22px; position: relative; overflow: hidden; background: linear-gradient(145deg, rgba(167,139,250,.22), rgba(110,231,210,.07) 50%, rgba(255,255,255,.025)); }
+    .hero-art:before, .hero-art:after { content: ""; position: absolute; border-radius: 50%; filter: blur(2px); }
+    .hero-art:before { width: 240px; height: 240px; background: rgba(167,139,250,.23); right: -45px; top: -55px; }
+    .hero-art:after { width: 180px; height: 180px; background: rgba(110,231,210,.13); left: -55px; bottom: -70px; }
+    .art-label { position: relative; z-index: 1; color: #d7d2f8; font-size: .75rem; letter-spacing: .14em; text-transform: uppercase; }
+    .art-stack { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 26px; transform: rotate(-3deg); }
+    .poster { min-height: 180px; border-radius: 16px; padding: 14px; display: flex; align-items: end; font-weight: 850; letter-spacing: -.03em; box-shadow: 0 16px 40px rgba(0,0,0,.25); }
+    .poster.one { background: linear-gradient(155deg, #e8a36c, #6a3149 58%, #201a35); }
+    .poster.two { background: linear-gradient(155deg, #8ed4d2, #31536d 55%, #171e37); margin-top: 24px; }
+    .poster.three { background: linear-gradient(155deg, #b7a0e9, #604d87 55%, #25203e); }
+    .poster.four { background: linear-gradient(155deg, #e0c17a, #87643f 55%, #2b2030); margin-top: 24px; }
+    section { padding: 30px 0 48px; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 20px; }
+    h2 { font-size: clamp(1.55rem, 3vw, 2.15rem); letter-spacing: -.045em; margin: 0; }
+    .sub { color: var(--muted); margin: 6px 0 0; font-size: .94rem; }
+    .category-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .category { text-align: left; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(255,255,255,.065), rgba(255,255,255,.018)); color: white; border-radius: 18px; padding: 18px 14px; min-height: 132px; transition: .2s ease; }
+    .category:hover { transform: translateY(-4px); border-color: rgba(167,139,250,.55); background: var(--panel-2); }
+    .category .emoji { font-size: 1.65rem; display: block; margin-bottom: 14px; }
+    .category strong { display: block; font-size: .98rem; }
+    .category small { color: var(--muted); display: block; margin-top: 3px; }
+    .discover-panel { border: 1px solid var(--line); border-radius: var(--radius); background: linear-gradient(135deg, rgba(167,139,250,.12), rgba(17,21,34,.94) 45%); padding: 26px; display: grid; grid-template-columns: 1fr auto; gap: 20px; align-items: center; }
+    .discover-panel p { color: var(--muted); margin: 7px 0 0; }
+    .search-row { display: flex; gap: 10px; margin-top: 22px; max-width: 650px; }
+    .search-row input { flex: 1; min-width: 0; background: rgba(5,7,13,.65); color: white; border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; outline: none; }
+    .search-row input:focus { border-color: var(--accent); }
+    .result-box { margin-top: 12px; color: var(--accent-2); font-size: .9rem; min-height: 24px; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .feature { background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px; }
+    .feature-icon { font-size: 1.45rem; }
+    .feature h3 { margin: 12px 0 5px; font-size: 1.05rem; }
+    .feature p { margin: 0; color: var(--muted); font-size: .9rem; }
+    .saved-list { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .saved-chip { background: rgba(167,139,250,.13); border: 1px solid rgba(167,139,250,.25); border-radius: 999px; padding: 7px 12px; font-size: .84rem; }
+    footer { border-top: 1px solid var(--line); padding: 26px 0 38px; color: var(--muted); font-size: .85rem; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .notice { color: #858da5; font-size: .78rem; margin-top: 10px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 560px); }
+      .nav { min-height: 64px; }
+      .nav-links { display: none; }
+      .nav-actions .pill { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 52px 0 30px; gap: 26px; }
+      .hero-art { min-height: 280px; }
+      .poster { min-height: 140px; }
+      .category-grid { grid-template-columns: repeat(2, 1fr); }
+      .category:last-child { grid-column: span 2; }
+      .discover-panel { grid-template-columns: 1fr; padding: 21px; }
+      .discover-panel .primary { justify-self: start; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .search-row { flex-direction: column; }
+      .search-row .primary { width: 100%; }
+      section { padding: 24px 0 34px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#" aria-label="WatchWise home"><span class="brand-mark">W</span>watchwise</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#categories">Explore</a><a href="#discover">Find something</a><a href="#features">Features</a>
+      </nav>
+      <div class="nav-actions"><a class="pill" href="#saved">My watchlist</a><a class="primary" href="#discover">Start exploring</a></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Less scrolling. Better watching.</div>
+        <h1>Your next favourite is <span>waiting.</span></h1>
+        <p class="hero-copy">Tell WatchWise what you're in the mood for. Discover movies, series, anime, comic-book stories and documentaries worth your time.</p>
+        <div class="hero-actions">
+          <a class="primary" href="#discover">Find something to watch <span aria-hidden="true">↗</span></a>
+          <button class="secondary" id="surpriseTop" type="button">Surprise me ✦</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-label="Abstract collection of entertainment artwork">
+        <div class="art-label">A universe of stories</div>
+        <div class="art-stack">
+          <div class="poster one">BIG<br>STORIES</div><div class="poster two">NEW<br>WORLDS</div>
+          <div class="poster three">HIDDEN<br>GEMS</div><div class="poster four">TRUE<br>STORIES</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="categories">
+      <div class="section-head"><div><h2>What are we watching?</h2><p class="sub">Choose a world to explore.</p></div></div>
+      <div class="category-grid">
+        <button class="category" data-category="Movies"><span class="emoji">🎬</span><strong>Movies</strong><small>One great story</small></button>
+        <button class="category" data-category="TV Shows"><span class="emoji">📺</span><strong>TV Shows</strong><small>Your next obsession</small></button>
+        <button class="category" data-category="Anime"><span class="emoji">🌸</span><strong>Anime</strong><small>Beyond the ordinary</small></button>
+        <button class="category" data-category="CBMs"><span class="emoji">🦸</span><strong>CBMs</strong><small>Heroes and universes</small></button>
+        <button class="category" data-category="Documentaries"><span class="emoji">🎥</span><strong>Documentaries</strong><small>Real stories, real worlds</small></button>
+      </div>
+    </section>
+
+    <section id="discover">
+      <div class="discover-panel">
+        <div>
+          <div class="eyebrow">Your personal discovery space</div>
+          <h2>What do you feel like watching?</h2>
+          <p>Search for a title, describe a story you half-remember, or tell us your mood.</p>
+          <div class="search-row">
+            <input id="searchInput" type="search" placeholder="e.g. a mind-bending thriller..." aria-label="Describe what you want to watch" />
+            <button class="primary" id="searchButton" type="button">Explore</button>
+          </div>
+          <div class="result-box" id="searchResult" role="status" aria-live="polite"></div>
+        </div>
+        <button class="primary" id="surpriseButton" type="button">Surprise me ✦</button>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head"><div><h2>More than recommendations</h2><p class="sub">A few ways WatchWise will make choosing easier.</p></div></div>
+      <div class="feature-grid">
+        <article class="feature"><div class="feature-icon">🧩</div><h3>Forgot the title?</h3><p>Describe a scene, character or plot detail. We'll help narrow down what you're trying to remember.</p></article>
+        <article class="feature"><div class="feature-icon">💜</div><h3>Find your shared pick</h3><p>Couple Mode will help two people find something they can both enjoy.</p></article>
+        <article class="feature"><div class="feature-icon">✨</div><h3>Get out of your comfort zone</h3><p>Explore hidden gems and unexpected picks beyond the usual top ten.</p></article>
+      </div>
+    </section>
+
+    <section id="saved">
+      <div class="section-head"><div><h2>Your watchlist</h2><p class="sub">Save a few titles to keep them close.</p></div></div>
+      <p class="sub" id="savedEmpty">Your watchlist is empty for now. Try Surprise Me and save a pick.</p>
+      <div class="saved-list" id="savedList"></div>
+    </section>
+  </main>
+
+  <footer><div class="wrap footer-inner"><span>© <span id="year"></span> WatchWise</span><span>Discover what to watch. Find what you love.</span></div><div class="wrap notice">Early preview: recommendations shown by Surprise Me are sample picks. Live movie and TV data will be connected in a later build.</div></footer>
+
+  <script>
+    const samplePicks = [
+      { title: "Arrival", type: "Movie", note: "Thoughtful science fiction" },
+      { title: "Severance", type: "TV show", note: "A mysterious workplace thriller" },
+      { title: "Spider-Man: Into the Spider-Verse", type: "CBM", note: "Stylish animated superhero adventure" },
+      { title: "Perfect Blue", type: "Anime film", note: "A gripping psychological mystery" },
+      { title: "Free Solo", type: "Documentary", note: "A breathtaking real-life story" },
+      { title: "The Prestige", type: "Movie", note: "A clever, twist-filled mystery" }
+    ];
+    const result = document.getElementById("searchResult");
+    const input = document.getElementById("searchInput");
+    const savedList = document.getElementById("savedList");
+    const savedEmpty = document.getElementById("savedEmpty");
+    let pickIndex = 0;
+
+    function surprise() {
+      const pick = samplePicks[pickIndex % samplePicks.length];
+      pickIndex++;
+      result.innerHTML = `<strong>${pick.title}</strong> · ${pick.type}<br>${pick.note} <button class="pill" id="savePick" type="button" style="margin-left:8px;padding:5px 10px">＋ Save</button>`;
+      document.getElementById("savePick").addEventListener("click", () => saveTitle(pick.title));
+    }
+    function saveTitle(title) {
+      const saved = JSON.parse(localStorage.getItem("watchwise-list") || "[]");
+      if (!saved.includes(title)) saved.push(title);
+      localStorage.setItem("watchwise-list", JSON.stringify(saved));
+      renderSaved();
+    }
+    function renderSaved() {
+      const saved = JSON.parse(localStorage.getItem("watchwise-list") || "[]");
+      savedList.innerHTML = "";
+      savedEmpty.hidden = saved.length > 0;
+      saved.forEach(title => {
+        const chip = document.createElement("span");
+        chip.className = "saved-chip";
+        chip.textContent = title;
+        savedList.appendChild(chip);
+      });
+    }
+    function search() {
+      const query = input.value.trim();
+      if (!query) { result.textContent = "Type a title, mood or story description to get started."; return; }
+      result.textContent = `Your request: “${query}” — the live discovery engine is coming next.`;
+    }
+    document.getElementById("surpriseButton").addEventListener("click", surprise);
+    document.getElementById("surpriseTop").addEventListener("click", () => { location.hash = "discover"; surprise(); });
+    document.getElementById("searchButton").addEventListener("click", search);
+    input.addEventListener("keydown", event => { if (event.key === "Enter") search(); });
+    document.querySelectorAll(".category").forEach(button => {
+      button.addEventListener("click", () => {
+        input.value = `Show me ${button.dataset.category.toLowerCase()} recommendations`;
+        location.hash = "discover";
+        search();
+      });
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderSaved();
+  </script>
+</body>
+</html>
